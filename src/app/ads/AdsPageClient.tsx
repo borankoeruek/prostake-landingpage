@@ -50,7 +50,7 @@ const HIGHLIGHTS = [
 const AUTO_REDIRECT_MS = 450;
 
 /** Temp kill-switch: set to `true` to re-enable auto + button App Store redirect. */
-const ADS_REDIRECT_ENABLED = false;
+const ADS_REDIRECT_ENABLED = true;
 
 export default function AdsPageClient() {
   const lastTapAtRef = useRef(0);

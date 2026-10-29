@@ -1,4 +1,5 @@
 import {
+  PROSTAKE_APP_STORE_PROVIDER_TOKEN,
   PROSTAKE_IOS_APP_STORE_URL,
   getSupabaseFunctionsBaseUrl,
 } from "../constants/appStore";
@@ -82,10 +83,30 @@ export function logAdsBeacon(stage: AdsBeaconStage): void {
   });
 }
 
+/**
+ * App Store Connect campaign params so installs show per ad campaign in App Analytics.
+ * `ct` max 40 chars, e.g. `tiktok_1880410083813970`.
+ */
+function withAppStoreCampaign(url: string): string {
+  if (typeof window === "undefined") return url;
+  const landing = new URLSearchParams(window.location.search);
+  const source = landing.get("utm_source") ?? "web";
+  const campaignId = landing.get("utm_id") ?? "none";
+  const campaignToken = `${source}_${campaignId}`.slice(0, 40);
+
+  const separator = url.includes("?") ? "&" : "?";
+  const params = new URLSearchParams({
+    pt: PROSTAKE_APP_STORE_PROVIDER_TOKEN,
+    ct: campaignToken,
+    mt: "8",
+  });
+  return `${url}${separator}${params.toString()}`;
+}
+
 /** Log, then open the App Store via https (button / desktop-safe). */
 export function goToIosAppStore(stage: AdsBeaconStage): void {
   logAdsBeacon(stage);
-  window.location.assign(getIosAppStoreHttpsUrl());
+  window.location.assign(withAppStoreCampaign(getIosAppStoreHttpsUrl()));
 }
 
 /**
@@ -96,6 +117,6 @@ export function goToIosAppStoreDeeplink(stage: AdsBeaconStage): boolean {
   const deeplink = getIosAppStoreDeeplinkUrl();
   if (!deeplink) return false;
   logAdsBeacon(stage);
-  window.location.assign(deeplink);
+  window.location.assign(withAppStoreCampaign(deeplink));
   return true;
 }

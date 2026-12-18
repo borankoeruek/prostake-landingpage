@@ -1,0 +1,250 @@
+/* /invite: the same tear-off ticket as the app (components/referral/InviteTicket.tsx). */
+
+.invite-root {
+  --invite-ink: #f6f8ff;
+  --invite-muted: #a5a8b9;
+  --invite-blue: rgb(75, 102, 235);
+  --invite-blue-deep: rgb(37, 50, 115);
+  --invite-notch: 14px;
+
+  position: relative;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+  min-height: 100svh;
+  overflow-x: clip;
+  color: var(--invite-ink);
+  background:
+    radial-gradient(120% 60% at 85% 0%, rgba(82, 111, 255, 0.3), transparent 70%),
+    linear-gradient(180deg, #151a30 0%, #101114 60%);
+  -webkit-font-smoothing: antialiased;
+}
+
+.invite-shell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 27rem;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem
+    max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.invite-brand {
+  width: 13.5rem;
+  height: auto;
+  margin-bottom: 1.75rem;
+}
+
+.invite-ticket {
+  position: relative;
+  border-radius: 1.5rem;
+  transform-origin: 50% 100%;
+}
+
+.invite-offer,
+.invite-stub {
+  background: linear-gradient(150deg, var(--invite-blue), var(--invite-blue-deep))
+    no-repeat;
+}
+
+.invite-offer {
+  padding: 12.5rem 1.5rem 1.75rem;
+  border-radius: 1.5rem;
+}
+
+/* With a stub, cut real half circles out of both halves so the page shows through. */
+.invite-offer:not(:last-child) {
+  border-radius: 1.5rem 1.5rem 0 0;
+  -webkit-mask: radial-gradient(
+      circle var(--invite-notch) at 0 100%,
+      transparent 98%,
+      #000
+    )
+    0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--invite-notch) at 100% 100%, transparent 98%, #000)
+    100% 0 / 51% 100% no-repeat;
+  mask: radial-gradient(
+      circle var(--invite-notch) at 0 100%,
+      transparent 98%,
+      #000
+    )
+    0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--invite-notch) at 100% 100%, transparent 98%, #000)
+    100% 0 / 51% 100% no-repeat;
+}
+
+.invite-stub {
+  position: relative;
+  padding: 1.375rem 1.5rem 1.5rem;
+  border-radius: 0 0 1.5rem 1.5rem;
+  background: var(--invite-blue-deep);
+  -webkit-mask: radial-gradient(
+      circle var(--invite-notch) at 0 0,
+      transparent 98%,
+      #000
+    )
+    0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--invite-notch) at 100% 0, transparent 98%, #000)
+    100% 0 / 51% 100% no-repeat;
+  mask: radial-gradient(circle var(--invite-notch) at 0 0, transparent 98%, #000)
+      0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--invite-notch) at 100% 0, transparent 98%, #000)
+      100% 0 / 51% 100% no-repeat;
+}
+
+.invite-stub::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 1.5rem;
+  left: 1.5rem;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.34) 0 8px,
+    transparent 8px 14px
+  );
+}
+
+.invite-art {
+  position: absolute;
+  z-index: 1;
+  top: -3.25rem;
+  right: -1.5rem;
+  width: 17.5rem;
+  height: auto;
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+
+.invite-headline {
+  margin: 0;
+  font-size: clamp(2.5rem, 12.5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.invite-sub {
+  margin: 0.875rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.invite-stub-label {
+  margin: 0;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.invite-code {
+  margin: 0.125rem 0 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.invite-store {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 3.75rem;
+  margin-top: 1.25rem;
+  border: 0;
+  border-radius: 1rem;
+  font: inherit;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: #10131c;
+  background: var(--invite-ink);
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.invite-store:hover {
+  background: #dfe5ff;
+}
+
+.invite-store:active {
+  transform: scale(0.98);
+}
+
+.invite-open {
+  display: block;
+  padding: 1rem 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.invite-store:focus-visible,
+.invite-open:focus-visible {
+  outline: 2px solid var(--invite-ink);
+  outline-offset: 3px;
+}
+
+.invite-note {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--invite-muted);
+}
+
+@media (max-height: 700px) {
+  .invite-brand {
+    width: 10rem;
+    margin-bottom: 1rem;
+  }
+
+  .invite-offer {
+    padding-top: 7.5rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .invite-art {
+    width: 12rem;
+    top: -2.5rem;
+  }
+
+  .invite-store {
+    min-height: 3.25rem;
+    margin-top: 0.75rem;
+  }
+
+  .invite-open {
+    padding: 0.75rem 0 0.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .invite-ticket {
+    animation: invite-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .invite-art {
+    animation: invite-drop 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) 0.15s both;
+  }
+}
+
+@keyframes invite-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(-2deg);
+  }
+}
+
+@keyframes invite-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-90px) rotate(30deg);
+  }
+}
